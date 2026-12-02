@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TADS Tech | Hardware e Computação</title>
+  <style>
+    :root {
+      --dark: #0d1726;
+      --blue: #2563eb;
+      --cyan: #22d3ee;
+      --light: #f4f7fb;
+      --danger: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #162033;
+      background: var(--light);
+    }
+
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #164e9b, #0d1726 60%);
+    }
+
+    .login-card {
+      width: min(420px, 100%);
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 18px 45px #0006;
+    }
+
+    .brand {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: #64748b;
+      margin: 0 0 24px;
+    }
+
+    label {
+      display: block;
+      font-size: .9rem;
+      font-weight: 700;
+      margin: 16px 0 6px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 1rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #fff;
+      background: var(--blue);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    .error {
+      min-height: 20px;
+      color: var(--danger);
+      font-size: .88rem;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    header {
+      color: #fff;
+      background: var(--dark);
+      padding: 18px max(24px, calc((100vw - 1120px)/2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .brand {
+      color: #fff;
+      margin: 0;
+    }
+
+    .tag {
+      background: #0e7490;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: .85rem;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 30px auto;
+      padding: 0 22px 80px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 16px;
+    }
+
+    .product,
+    .cart {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #1e293b12;
+      overflow: hidden;
+    }
+
+    .product {
+      padding: 18px;
+      border-top: 5px solid var(--cyan);
+    }
+
+    .product-icon {
+      font-size: 2.7rem;
+    }
+
+    .product h3 {
+      margin: 12px 0 8px;
+    }
+
+    .product p {
+      color: #64748b;
+      font-size: .88rem;
+      min-height: 35px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      color: #0f766e;
+      font-weight: 800;
+      display: block;
+      margin: 12px 0;
+    }
+
+    .cart {
+      padding: 21px;
+      align-self: start;
+      position: sticky;
+      top: 18px;
+    }
+
+    .cart h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+
+    #cartItems {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 15px;
+    }
+
+    #cartItems li {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 0;
+      font-size: .9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .coupon {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .coupon input {
+      min-width: 0;
+    }
+
+    .totals {
+      border-top: 2px solid #e2e8f0;
+      padding-top: 12px;
+      line-height: 1.7;
+    }
+
+    .totals strong {
+      font-size: 1.2rem;
+    }
+
+    .checkout {
+      width: 100%;
+      margin-top: 16px;
+      background: #059669;
+    }
+
+    .stock {
+      font-size: .8rem;
+      color: #64748b;
+    }
+
+    .notice {
+      font-size: .82rem;
+      color: #b45309;
+      background: #fffbeb;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    /* BUG 6 (visual): este aviso deveria estar no rodapé do card, mas escapa para fora dele. */
+    .leaked-banner {
+      position: absolute;
+      left: -45px;
+      top: 280px;
+      background: #facc15;
+      padding: 8px;
+      transform: rotate(-8deg);
+      font-weight: bold;
+    }
+
+    @media (max-width:800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .cart {
+        position: static;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <p class="brand">⚡TADS Tech</p>
+      <p class="subtitle">Produtos de informática.</p>
+      <label for="username">Usuário</label>
+      <input id="username" autocomplete="username" placeholder="Digite seu usuário" />
+      <label for="password">Senha</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" />
+      <button type="submit" style="width:100%; margin-top:22px">Entrar</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <section id="store" class="hidden">
+    <header>
+      <p class="brand">⚡TADS Tech</p><span id="userTag" class="tag"></span>
+    </header>
+    <main>
+      <section>
+        <h1>Hardware em destaque</h1>
+        <div id="products" class="products"></div>
+      </section>
+      <aside class="cart">
+        <span class="leaked-banner">FRETE GRÁTIS!</span>
+        <h2>🛒 Seu carrinho</h2>
+        <ul id="cartItems">
+          <li>Nenhum produto adicionado.</li>
+        </ul>
+        <div class="coupon"><input id="coupon" placeholder="Cupom: TECH10" /><button id="applyCoupon">Aplicar</button>
+        </div>
+        <p id="couponMessage" class="notice hidden"></p>
+        <div class="totals">
+          <div>Subtotal: <span id="subtotal">R$ 0,00</span></div>
+          <div>Desconto: <span id="discount">R$ 0,00</span></div><strong>Total: <span id="total">R$ 0,00</span></strong>
+        </div>
+        <label for="address">Endereço de entrega</label><input id="address" required
+          placeholder="Rua, número e bairro" />
+        <label for="card">Número do cartão</label><input id="card" required placeholder="0000 0000 0000 0000" />
+        <button id="checkout" class="checkout">Confirmar pedido</button>
+        <p id="checkoutMessage" class="error"></p>
+      </aside>
+    </main>
+  </section>
+
+  <script>
+    const products = [
+      { id: 1, icon: '🖥️', name: 'Monitor Gamer 24”', price: 899.90, stock: 3 },
+      { id: 2, icon: '⌨️', name: 'Teclado Mecânico', price: 279.90, stock: 3 },
+      { id: 3, icon: '🖱️', name: 'Mouse RGB', price: 159.90, stock: 3 },
+      { id: 4, icon: '💾', name: 'SSD NVMe 1TB', price: 449.90, stock: 3 }
+    ];
+    const cart = [];
+    let discount = 0;
+    const money = value => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    document.getElementById('loginForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      if ((username === 'usuario' || username === 'admin') && password === '123') {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('store').classList.remove('hidden');
+        document.getElementById('userTag').textContent = `Olá, ${username}`;
+      } else document.getElementById('loginError').textContent = 'Usuário ou senha inválidos.';
+    });
+
+    function renderProducts() {
+      document.getElementById('products').innerHTML = products.map(product => `
+        <article class="product"><div class="product-icon">${product.icon}</div><h3>${product.name}</h3>
+        <p>Ideal para atualizar seu setup.</p><span class="stock">Em estoque: ${product.stock} unidades</span>
+        <strong class="price">${money(product.price)}</strong>
+        <label for="qty-${product.id}">Quantidade</label>
+        <!-- BUG 2: não há mínimo nem validação; aceita valores negativos. -->
+        <input id="qty-${product.id}" type="number" value="1" />
+        <button onclick="addToCart(${product.id})" style="width:100%; margin-top:10px">Adicionar</button></article>`).join('');
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const qty = Number(document.getElementById(`qty-${id}`).value);
+      cart.push({ ...product, qty });
+      renderCart();
+    }
+
+    function renderCart() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map(item => `<li><span>${item.name} × ${item.qty}</span><strong>${money(item.price * item.qty)}</strong></li>`).join('') : '<li>Nenhum produto adicionado.</li>';
+      document.getElementById('subtotal').textContent = money(subtotal);
+      document.getElementById('discount').textContent = money(discount);
+      document.getElementById('total').textContent = money(subtotal - discount);
+    }
+
+    document.getElementById('applyCoupon').addEventListener('click', () => {
+      if (document.getElementById('coupon').value.toUpperCase() === 'TECH10') {
+        discount += 10;
+        document.getElementById('couponMessage').textContent = 'Cupom TECH10 aplicado: R$ 10,00 de desconto!';
+        document.getElementById('couponMessage').classList.remove('hidden');
+        renderCart();
+      }
+    });
+
+    document.getElementById('checkout').addEventListener('click', () => {
+      if (!document.getElementById('address').value || !document.getElementById('card').value) {
+        document.getElementById('checkoutMessage').style.color = '#e11d48';
+        document.getElementById('checkoutMessage').textContent = 'Preencha endereço e cartão.';
+        return;
+      }
+      document.getElementById('checkoutMessage').style.color = '#047857';
+      document.getElementById('checkoutMessage').textContent = 'Pedido confirmado com sucesso!';
+    });
+    renderProducts();
+  </script>
+</body>
+
+</html>
