@@ -116,6 +116,17 @@
       font-size: .85rem;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logout {
+      background: #be123c;
+      padding: 8px 12px;
+    }
+
     main {
       max-width: 1120px;
       margin: 30px auto;
@@ -223,6 +234,12 @@
       background: #059669;
     }
 
+    .clear-cart {
+      width: 100%;
+      margin-top: 12px;
+      background: #475569;
+    }
+
     .stock {
       font-size: .8rem;
       color: #64748b;
@@ -264,6 +281,7 @@
     <form id="loginForm" class="login-card">
       <p class="brand">⚡TADS Tech</p>
       <p class="subtitle">Produtos de informática.</p>
+      <p class="notice">Usuário padrão para acesso: <strong>usuario</strong></p>
       <label for="username">Usuário</label>
       <input id="username" autocomplete="username" placeholder="Digite seu usuário" />
       <label for="password">Senha</label>
@@ -275,7 +293,8 @@
 
   <section id="store" class="hidden">
     <header>
-      <p class="brand">⚡TADS Tech</p><span id="userTag" class="tag"></span>
+      <p class="brand">⚡TADS Tech</p>
+      <div class="header-actions"><span id="userTag" class="tag"></span><button id="logout" class="logout">Sair</button></div>
     </header>
     <main>
       <section>
@@ -299,6 +318,7 @@
           placeholder="Rua, número e bairro" />
         <label for="card">Número do cartão</label><input id="card" required placeholder="0000 0000 0000 0000" />
         <button id="checkout" class="checkout">Confirmar pedido</button>
+        <button id="clearCart" class="clear-cart">Limpar carrinho</button>
         <p id="checkoutMessage" class="error"></p>
       </aside>
     </main>
@@ -324,6 +344,20 @@
         document.getElementById('store').classList.remove('hidden');
         document.getElementById('userTag').textContent = `Olá, ${username}`;
       } else document.getElementById('loginError').textContent = 'Usuário ou senha inválidos.';
+    });
+
+    document.getElementById('logout').addEventListener('click', () => {
+      cart.length = 0;
+      discount = 0;
+      document.getElementById('coupon').value = '';
+      document.getElementById('couponMessage').classList.add('hidden');
+      document.getElementById('address').value = '';
+      document.getElementById('card').value = '';
+      document.getElementById('checkoutMessage').textContent = '';
+      document.getElementById('store').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('password').value = '';
+      renderCart();
     });
 
     function renderProducts() {
@@ -359,6 +393,15 @@
         document.getElementById('couponMessage').classList.remove('hidden');
         renderCart();
       }
+    });
+
+    document.getElementById('clearCart').addEventListener('click', () => {
+      cart.length = 0;
+      discount = 0;
+      document.getElementById('coupon').value = '';
+      document.getElementById('couponMessage').classList.add('hidden');
+      document.getElementById('checkoutMessage').textContent = '';
+      renderCart();
     });
 
     document.getElementById('checkout').addEventListener('click', () => {
